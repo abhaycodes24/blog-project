@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f5f5f5;
+            margin:0;
+            padding:20px;
+        }
+
+        h1,h2{
+            color:#222;
+        }
+
+        .card{
+            background:white;
+            padding:15px;
+            margin-bottom:20px;
+            border-radius:10px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stats{
+            display:flex;
+            gap:20px;
+            margin-bottom:20px;
+        }
+
+        .stat-box{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            flex:1;
+            text-align:center;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        a{
+            text-decoration:none;
+            margin-right:10px;
+            color:#007bff;
+        }
+
+        a.delete{
+            color:red;
+        }
+
+        .user,
+        .post,
+        .comment{
+            padding:10px;
+            border-bottom:1px solid #ddd;
+        }
+
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .btn{
+            background:#007bff;
+            color:white;
+            padding:8px 14px;
+            border-radius:8px;
+        }
+
+        .btn:hover{
+            opacity:0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top">
+    <h1>Admin Dashboard</h1>
+
+    <div>
+        <a class="btn" href="/">Home</a>
+        <a class="btn" href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+
+    <div class="stat-box">
+        <h2>{{ total_users }}</h2>
+        <p>Total Users</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ total_posts }}</h2>
+        <p>Total Posts</p>
+    </div>
+
+</div>
+
+<!-- USERS -->
+<div class="card">
+
+    <h2>Users</h2>
+
+    {% for user in users %}
+    <div class="user">
+
+        <b>{{ user.username }}</b>
+        ({{ user.role }})
+
+        <a class="delete"
+           href="/delete_user/{{ user.id }}">
+           Delete
+        </a>
+
+        {% if user.role == 'user' %}
+            <a href="/make_admin/{{ user.id }}">
+                Make Admin
+            </a>
+        {% else %}
+            <a href="/remove_admin/{{ user.id }}">
+                Remove Admin
+            </a>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<!-- POSTS -->
+<div class="card">
+
+    <h2>Posts</h2>
+
+    {% for post in posts %}
+    <div class="post">
+
+        <b>{{ post.title }}</b><br>
+
+        {{ post.content }}<br><br>
+
+        By:
+        {{ post.username }}
+
+        <br><br>
+
+        <a class="delete"
+           href="/admin/delete_post/{{ post.id }}">
+           Delete Post
+        </a>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<!-- COMMENTS -->
+<div class="card">
+
+    <h2>Comments</h2>
+
+    {% for comment in comments %}
+    <div class="comment">
+
+        <b>{{ comment.username }}</b> :
+
+        {{ comment.content }}
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
